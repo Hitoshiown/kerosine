@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Persona 5 Confession</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #080808, #000);
+      color: #fff;
+      font-family: 'Arial Black', sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #b00000, #000);
+      animation: pulse 3s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { filter: brightness(0.9); }
+      to { filter: brightness(1.2); }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.8);
+      border: 2px solid crimson;
+      padding: 40px 50px;
+      box-shadow: 0 0 25px crimson;
+      text-align: center;
+      max-width: 360px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    button {
+      background: crimson;
+      border: none;
+      padding: 14px 22px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    button:hover {
+      background: red;
+      transform: scale(1.08);
+    }
+
+    .confession {
+      display: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .show .start {
+      display: none;
+    }
+
+    .show .confession {
+      display: block;
+      animation: pop 0.7s ease forwards;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="card">
+      <div class="start">
+        <h1>CONFESS.</h1>
+        <button onclick="reveal()">START</button>
+      </div>
+      <div class="confession">
+        💔 I WAS ALWAYS WATCHING YOU.<br><br>
+        I JUST DIDN’T KNOW HOW TO SAY IT.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function reveal() {
+      document.querySelector('.card').classList.add('show');
+    }
+  </script>
+</body>
+</html>
